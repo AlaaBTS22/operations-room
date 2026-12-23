@@ -22,6 +22,7 @@
    document.addEventListener('keydown',e=>{if(!root.classList.contains('intro')||e.target.closest?.('a,button'))return;if(['Enter',' ','Escape'].includes(e.key)){e.preventDefault();leave()}})
    boot.addEventListener('keydown',e=>{if(e.key==='Escape')return leave();if(e.key!=='Tab')return;const f=all('#boot a,#boot button'),i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}})
   }
+  const pick=()=>{const k=$('[name=track]:checked').value;all('.track').forEach(s=>s.hidden=s.dataset.t!==k)};all('[name=track]').forEach(r=>r.onchange=()=>{pick();brief.scrollTop=0});pick()
   if(wantsBrief)openBrief()
   all('[data-copy]').forEach(b=>{const label=b.textContent;b.setAttribute('aria-live','polite');b.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(b.dataset.copy)}catch{ok=false}b.textContent=ok?b.dataset.done:b.dataset.fail;setTimeout(()=>b.textContent=label,2200)}})
   // A link to a project shows it, even when the filter is hiding its field.
